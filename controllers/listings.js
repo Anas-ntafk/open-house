@@ -24,7 +24,8 @@ const create = async (req, res) => {
 }
 
 const show = async (req, res) => {
-    const foundListing = await Listing.findById(req.params.listingId).populate('owner', 'username')
+    const foundListing = await Listing.findById(req.params.listingId).populate('owner', 'username').populate('questions.author', 'username')
+
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
@@ -104,6 +105,7 @@ const unfavorite = async (req, res) => {
 
     res.redirect(`/listings/${req.params.listingId}`)
 }
+
 
 
 

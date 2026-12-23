@@ -1,5 +1,17 @@
 const mongoose = require('mongoose')
 
+const questionSchema = new mongoose.Schema({
+    text: {
+        type: String,
+        required: true
+    },
+    author: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
+    }
+}, {timestamps: true})
+
 const listingSchema = new mongoose.Schema({
     price: {
         type: Number,
@@ -31,8 +43,11 @@ const listingSchema = new mongoose.Schema({
     favoritedByUsers: [{
      type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    }]
+    }],
+    questions: [questionSchema]
 }, {timestamps: true})
+
+
 
 const Listing = mongoose.model('Listing', listingSchema)
 

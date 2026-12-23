@@ -60,9 +60,11 @@ app.put('/listings/:listingId', isSignedIn, listingsCtrl.update)
 app.delete('/listings/:listingId', isSignedIn, listingsCtrl.deleteListing)
 app.post('/listings/:listingId/favorites', isSignedIn, listingsCtrl.favorite)
 app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite)
+const questionsCtrl = require('./controllers/questions')
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000"
+app.post('/listings/:listingId/questions', isSignedIn, questionsCtrl.create)
 app.get('/*splat', (req, res) => {
     res.render('error.ejs', { message: '404 Page Not Found' })
 })
